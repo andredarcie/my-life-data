@@ -27,7 +27,7 @@
 
 <!-- activity-summary-start -->
 - Games beaten: 204
-- Games abandoned: 361
+- Games abandoned: 453
 - Movies watched: 446
 - Movies to watch: 1
 - Documentaries watched: 24
