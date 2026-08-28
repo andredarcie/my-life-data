@@ -9,6 +9,7 @@
 
 ### 📺 TV Shows
 - [Watched](data/tv-series/series_watched.csv)
+- [To Watch](data/tv-series/series_to_watch.csv)
 
 ### 📖 Books
 - [Books Read](data/books/books_read.csv)
@@ -27,11 +28,12 @@
 
 <!-- activity-summary-start -->
 - Games beaten: 204
-- Games abandoned: 453
+- Games abandoned: 459
 - Movies watched: 446
 - Movies to watch: 1
 - Documentaries watched: 24
-- Series watched: 60
+- Series watched: 65
+- Series to watch: 22
 - Books read: 60
 - Books to read: 8
 - Wine experiences: 3
