@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# DuckDB (o projeto consulta os CSV in-place; qualquer .db e' artefato local)
+*.duckdb
+*.duckdb.wal
+*.db
+
+# Editores e SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

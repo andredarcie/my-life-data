@@ -1,0 +1,13 @@
+# Os CSV deste repositorio sao consultados diretamente pelo DuckDB, cujo leitor
+# rejeita, em modo estrito, arquivos com terminadores de linha mistos.
+# `eol=lf` prevalece sobre core.autocrlf e mantem a working tree em LF no Windows.
+
+* text=auto
+
+*.csv  text eol=lf
+*.md   text eol=lf
+*.txt  text eol=lf
+*.py   text eol=lf
+*.yml  text eol=lf
+*.yaml text eol=lf
+*.html text eol=lf

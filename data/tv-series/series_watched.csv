@@ -1,24 +1,24 @@
 title,year,watched_year,distributor
-LOST,2004,2010,UNDEFINED
-Doctor Who,2012,2012,UNDEFINED
-The Walking Dead,2012,2012,UNDEFINED
-24,2012,2012,UNDEFINED
-The Office,2012,2012,UNDEFINED
-Monty Python's Flying Circus,2012,2012,UNDEFINED
-Star Trek,2012,2012,UNDEFINED
-Prison Break,2012,2012,UNDEFINED
-Rome,2012,2012,UNDEFINED
-The Twilight Zone,1959,2015,UNDEFINED
+LOST,2004,2010,
+Doctor Who,2012,2012,
+The Walking Dead,2012,2012,
+24,2012,2012,
+The Office,2012,2012,
+Monty Python's Flying Circus,2012,2012,
+Star Trek,2012,2012,
+Prison Break,2012,2012,
+Rome,2012,2012,
+The Twilight Zone,1959,2015,
 Westworld,2016,2016,HBO
 The Sopranos - 1 to 2 Season,1999,2012,HBO
 Dexter,2006,2013,Showtime
-Freaks and Geeks,1999,2012,UNDEFINED
+Freaks and Geeks,1999,2012,
 Breaking Bad,2008,2013,AMC
 Narcos - One to Two Seasons,2015,2016,Netflix
-Death Note,2006,2016,UNDEFINED
+Death Note,2006,2016,
 Daredevil,2015,2018,Netflix
-True Detective - Season One,2014,2014,UNDEFINED
-Sherlock,2010,2016,UNDEFINED
+True Detective - Season One,2014,2014,
+Sherlock,2010,2016,
 Sons of Anarchy,2008,2014,FOX
 Better Call Saul - 1 to 4 Season,2015,2020,Netflix
 Band of Brothers,2001,2012,HBO
@@ -59,3 +59,8 @@ Stranger Things - Season 2,2023,2023,Netflix
 Stranger Things - Season 3,2023,2023,Netflix
 Stranger Things - Season 4,2023,2023,Netflix
 Pluribus - Season 1,2025,2025,Apple TV
+Atlanta - Season 1,2016,2026,FX
+Atlanta - Season 2,2018,2026,FX
+Atlanta - Season 3,2022,2026,FX
+Atlanta - Season 4,2022,2026,FX
+The Pitt - Season 1 (Episodes 1-2),2025,2026,Max

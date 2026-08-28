@@ -1,0 +1,2 @@
+# Consulta analitica sobre os CSV in-place, sem etapa de ingestao.
+duckdb>=1.5,<2
