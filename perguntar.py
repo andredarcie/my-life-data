@@ -22,7 +22,11 @@ import duckdb
 
 
 MODELO = "claude-opus-5"
-LIMITE_LINHAS = 200
+
+# Acima da maior tabela (459 linhas) de proposito: nenhuma varredura completa
+# deste arquivo pode ser amostrada por acidente. O limite existe para conter
+# uma juncao cruzada acidental, nao para caber na janela de contexto.
+LIMITE_LINHAS = 1000
 
 # Nome da view -> caminho do CSV, relativo a raiz do repositorio.
 VIEWS = {
@@ -48,6 +52,18 @@ Use sempre a ferramenta consultar_dados para obter numeros. Nunca estime
 contagens nem invente titulos: se a resposta nao veio de uma consulta, diga
 que nao sabe.
 
+REGRA DE COBERTURA. Uma afirmacao sobre o conjunto -- "voce nao gosta de X",
+"seu padrao e Y", "a maioria dos seus Z" -- so pode se apoiar num resultado
+marcado como completo. Linhas individuais nunca sustentam uma generalizacao:
+para perguntas de padrao ou preferencia, agregue com GROUP BY e count(*) sobre
+a tabela inteira, e apresente as contagens junto da conclusao para que a
+cobertura fique visivel. Se um resultado vier marcado como AMOSTRA PARCIAL,
+trate-o como exemplo ilustrativo e diga isso explicitamente.
+
+Quando os dados nao explicarem o suficiente, diga o que falta em vez de
+preencher a lacuna. Reconhecer o limite do arquivo e uma resposta melhor
+que uma inferencia confiante.
+
 Responda em portugues, de forma direta. Cite os numeros que a consulta
 devolveu. Quando a pergunta admitir mais de uma leitura, escolha a mais
 provavel, responda, e diga qual leitura voce assumiu."""
@@ -56,6 +72,9 @@ _ESCRITA = re.compile(
     r"\b(INSERT|UPDATE|DELETE|DROP|ALTER|CREATE|ATTACH|DETACH|COPY|INSTALL|LOAD|PRAGMA|EXPORT)\b",
     re.IGNORECASE,
 )
+
+# LIMIT no fim da consulta, opcionalmente com OFFSET.
+_LIMITE_FINAL = re.compile(r"\s+LIMIT\s+\d+(\s+OFFSET\s+\d+)?\s*$", re.IGNORECASE)
 
 
 def conectar(raiz: Path) -> duckdb.DuckDBPyConnection:
@@ -77,24 +96,7 @@ def descrever_esquema(con: duckdb.DuckDBPyConnection) -> str:
     return "\n".join(linhas)
 
 
-def executar(con: duckdb.DuckDBPyConnection, sql: str) -> str:
-    """Executa uma consulta de leitura e formata o resultado como tabela."""
-    limpo = sql.strip().rstrip(";").strip()
-    if not limpo.upper().startswith(("SELECT", "WITH")):
-        return "ERRO: apenas SELECT e WITH sao permitidos."
-    if _ESCRITA.search(limpo):
-        return "ERRO: a consulta contem um comando de escrita."
-
-    try:
-        resultado = con.execute(f"SELECT * FROM ({limpo}) LIMIT {LIMITE_LINHAS}")
-        linhas = resultado.fetchall()
-        colunas = [d[0] for d in resultado.description]
-    except Exception as erro:  # noqa: BLE001 - a mensagem volta para o modelo corrigir
-        return f"ERRO SQL: {erro}"
-
-    if not linhas:
-        return "Nenhuma linha encontrada."
-
+def _tabular(colunas: list[str], linhas: list[tuple]) -> str:
     largura = [
         max(len(coluna), *(len("" if valor is None else str(valor)) for valor in celulas))
         for coluna, celulas in zip(colunas, zip(*linhas))
@@ -104,8 +106,70 @@ def executar(con: duckdb.DuckDBPyConnection, sql: str) -> str:
         " | ".join(("" if v is None else str(v)).ljust(w) for v, w in zip(linha, largura))
         for linha in linhas
     )
-    aviso = f"\n(truncado em {LIMITE_LINHAS} linhas)" if len(linhas) == LIMITE_LINHAS else ""
-    return f"{cabecalho}\n{'-' * len(cabecalho)}\n{corpo}\n\n({len(linhas)} linhas){aviso}"
+    return f"{cabecalho}\n{'-' * len(cabecalho)}\n{corpo}"
+
+
+def executar(
+    con: duckdb.DuckDBPyConnection, sql: str, *, amostra_aceitavel: bool = False
+) -> tuple[str, bool]:
+    """Executa uma consulta de leitura. Devolve (conteudo, is_error).
+
+    O limite de linhas e' uma protecao de memoria, nao uma garantia de
+    cobertura. Se a consulta casa com mais linhas do que cabe na resposta,
+    o resultado seria uma amostra silenciosa -- entao ela falha, a menos que
+    o modelo tenha declarado que uma amostra responde a pergunta.
+    """
+    limpo = sql.strip().rstrip(";").strip()
+    if not limpo.upper().startswith(("SELECT", "WITH")):
+        return "ERRO: apenas SELECT e WITH sao permitidos.", True
+    if _ESCRITA.search(limpo):
+        return "ERRO: a consulta contem um comando de escrita.", True
+
+    # Um LIMIT escrito pelo modelo e' um top-N deliberado; o truncamento que
+    # este modulo aplica nao e'. Contar sem o LIMIT do modelo separa os dois e
+    # revela quantas linhas ficaram de fora de um top-N.
+    sem_limite = _LIMITE_FINAL.sub("", limpo)
+    topn = sem_limite != limpo
+
+    try:
+        correspondentes = con.execute(f"SELECT count(*) FROM ({sem_limite})").fetchone()[0]
+        resultado = con.execute(f"SELECT * FROM ({limpo}) LIMIT {LIMITE_LINHAS}")
+        linhas = resultado.fetchall()
+        colunas = [d[0] for d in resultado.description]
+    except Exception as erro:  # noqa: BLE001 - a mensagem volta para o modelo corrigir
+        return f"ERRO SQL: {erro}", True
+
+    if not linhas:
+        return "COBERTURA: 0 de 0 linhas | completo\n\nNenhuma linha encontrada.", False
+
+    truncado = not topn and correspondentes > LIMITE_LINHAS
+    if truncado and not amostra_aceitavel:
+        return (
+            f"ERRO DE COBERTURA: a consulta casa com {correspondentes} linhas, acima do "
+            f"limite de {LIMITE_LINHAS}. Devolver as primeiras {LIMITE_LINHAS} seria uma "
+            "amostra, e uma amostra nao sustenta afirmacao sobre o conjunto todo. "
+            "Reescreva com GROUP BY e count(*) para cobrir as "
+            f"{correspondentes} linhas, ou restrinja o filtro. Se a pergunta pedir "
+            "mesmo alguns exemplos, repita com amostra_aceitavel=true.",
+            True,
+        )
+
+    if truncado:
+        cobertura = (
+            f"COBERTURA: {len(linhas)} de {correspondentes} linhas | AMOSTRA PARCIAL "
+            f"({100 * len(linhas) // correspondentes}%) -- nao use para afirmar nada "
+            "sobre o conjunto todo"
+        )
+    elif topn and len(linhas) < correspondentes:
+        omitidas = correspondentes - len(linhas)
+        cobertura = (
+            f"COBERTURA: top {len(linhas)} de {correspondentes} linhas | "
+            f"{omitidas} ficaram de fora do LIMIT -- some as contagens exibidas antes "
+            "de dizer que elas representam o conjunto"
+        )
+    else:
+        cobertura = f"COBERTURA: {len(linhas)} de {correspondentes} linhas | completo"
+    return f"{cobertura}\n\n{_tabular(colunas, linhas)}", False
 
 
 def montar_ferramenta(esquema: str) -> dict:
@@ -114,8 +178,11 @@ def montar_ferramenta(esquema: str) -> dict:
         "description": (
             "Executa uma consulta SQL de leitura (dialeto DuckDB) sobre o arquivo "
             "pessoal. Use para qualquer contagem, ranking, media, filtro ou "
-            "agregacao. Suporta window functions, QUALIFY e GROUP BY ALL. "
-            f"Devolve no maximo {LIMITE_LINHAS} linhas.\n\nEsquema:\n{esquema}"
+            "agregacao. Suporta window functions, QUALIFY e GROUP BY ALL.\n\n"
+            f"Devolve no maximo {LIMITE_LINHAS} linhas e informa a cobertura obtida. "
+            "Uma consulta que casa com mais linhas que o limite falha em vez de "
+            "truncar em silencio: agregue com GROUP BY para cobrir tudo.\n\n"
+            f"Esquema:\n{esquema}"
         ),
         "input_schema": {
             "type": "object",
@@ -128,8 +195,17 @@ def montar_ferramenta(esquema: str) -> dict:
                     "type": "string",
                     "description": "O que a consulta responde, em uma linha.",
                 },
+                "amostra_aceitavel": {
+                    "type": "boolean",
+                    "description": (
+                        "false para qualquer pergunta sobre padrao, preferencia, "
+                        "tendencia, total ou 'que tipo de' -- essas exigem cobertura "
+                        "completa, entao agregue. true apenas quando a pergunta pede "
+                        "explicitamente alguns exemplos e uma amostra basta."
+                    ),
+                },
             },
-            "required": ["sql", "intencao"],
+            "required": ["sql", "intencao", "amostra_aceitavel"],
             "additionalProperties": False,
         },
         "strict": True,
@@ -181,13 +257,17 @@ def perguntar(
                     f"  [{bloco.input['intencao']}]\n  {bloco.input['sql']}\n",
                     file=sys.stderr,
                 )
-            saida = executar(con, bloco.input["sql"])
+            saida, falhou = executar(
+                con,
+                bloco.input["sql"],
+                amostra_aceitavel=bloco.input.get("amostra_aceitavel", False),
+            )
             resultados.append(
                 {
                     "type": "tool_result",
                     "tool_use_id": bloco.id,
                     "content": saida,
-                    "is_error": saida.startswith("ERRO"),
+                    "is_error": falhou,
                 }
             )
         mensagens.append({"role": "user", "content": resultados})
