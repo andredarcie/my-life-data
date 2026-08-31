@@ -40,6 +40,7 @@ VIEWS = {
     "jogos_zerados": "data/games/games_beaten.csv",
     "jogos_largados": "data/games/games_abandoned.csv",
     "jogos_fila": "data/games/games_to_play.csv",
+    "jogos_metacritic": "data/games/games_metacritic.csv",
     "dispositivos": "data/games/devices.csv",
     "vinhos": "data/wine/wine_experiences.csv",
     "biografia": "microbiografia.csv",
