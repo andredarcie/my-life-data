@@ -43,11 +43,12 @@ VIEWS = {
     "jogos_metacritic": "data/games/games_metacritic.csv",
     "dispositivos": "data/games/devices.csv",
     "vinhos": "data/wine/wine_experiences.csv",
+    "estudos": "data/studies/study_topics.csv",
     "biografia": "microbiografia.csv",
 }
 
 SISTEMA = """Voce responde perguntas sobre o arquivo pessoal de dados do Andre
-(filmes, series, livros, jogos, vinhos e uma microbiografia).
+(filmes, series, livros, jogos, vinhos, temas de estudo e uma microbiografia).
 
 Use sempre a ferramenta consultar_dados para obter numeros. Nunca estime
 contagens nem invente titulos: se a resposta nao veio de uma consulta, diga
@@ -87,12 +88,42 @@ def conectar(raiz: Path) -> duckdb.DuckDBPyConnection:
     return con
 
 
+# Uma coluna de texto so' entra no esquema com seus valores quando e' de fato
+# categorica: poucos rotulos, curtos, e repetidos varias vezes ao longo da
+# tabela. Sem isso o modelo chuta o vocabulario -- escreve status = 'ativo'
+# onde o valor gravado e' 'estudando' -- e a consulta volta vazia em silencio.
+# Os limites existem para nao transformar a descricao numa copia dos dados:
+# uma coluna de texto livre e' longa demais, e uma tabela pequena demais nao
+# repete valor nenhum.
+VOCAB_MAX_VALORES = 16
+VOCAB_MAX_TAMANHO = 24
+VOCAB_MIN_REPETICAO = 3
+
+
+def _vocabulario(con: duckdb.DuckDBPyConnection, view: str, coluna: str, total: int) -> str:
+    distintos = con.execute(f'SELECT count(DISTINCT "{coluna}") FROM {view}').fetchone()[0]
+    if not 0 < distintos <= VOCAB_MAX_VALORES or distintos * VOCAB_MIN_REPETICAO > total:
+        return ""
+    valores = [
+        v for (v,) in con.execute(
+            f'SELECT DISTINCT "{coluna}" FROM {view} WHERE "{coluna}" IS NOT NULL ORDER BY 1'
+        ).fetchall()
+    ]
+    if any(len(v) > VOCAB_MAX_TAMANHO for v in valores):
+        return ""
+    return " [" + "|".join(valores) + "]"
+
+
 def descrever_esquema(con: duckdb.DuckDBPyConnection) -> str:
     linhas = []
     for view in VIEWS:
         colunas = con.execute(f"DESCRIBE {view}").fetchall()
         total = con.execute(f"SELECT count(*) FROM {view}").fetchone()[0]
-        campos = ", ".join(f"{nome} {tipo}" for nome, tipo, *_ in colunas)
+        campos = ", ".join(
+            f"{nome} {tipo}"
+            + (_vocabulario(con, view, nome, total) if tipo == "VARCHAR" else "")
+            for nome, tipo, *_ in colunas
+        )
         linhas.append(f"{view} ({total} linhas): {campos}")
     return "\n".join(linhas)
 

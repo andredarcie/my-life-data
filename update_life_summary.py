@@ -16,22 +16,29 @@ MARKER_END = "<!-- activity-summary-end -->"
 class Dataset:
     label: str
     path: Path
+    # Study topics live in one file and carry their state in a column, so a
+    # count of rows is not a count of anything meaningful. `where` narrows the
+    # count to the rows matching (column, value).
+    where: tuple[str, str] | None = None
 
 
 def load_datasets(repo_root: Path) -> list[Dataset]:
+    studies = repo_root / "data" / "studies" / "study_topics.csv"
     data = [
-        ("Games beaten", repo_root / "data" / "games" / "games_beaten.csv"),
-        ("Games abandoned", repo_root / "data" / "games" / "games_abandoned.csv"),
-        ("Movies watched", repo_root / "data" / "movies" / "movies_watched.csv"),
-        ("Movies to watch", repo_root / "data" / "movies" / "movies_to_watch.csv"),
-        ("Documentaries watched", repo_root / "data" / "documentaries" / "documentaries_watched.csv"),
-        ("Series watched", repo_root / "data" / "tv-series" / "series_watched.csv"),
-        ("Series to watch", repo_root / "data" / "tv-series" / "series_to_watch.csv"),
-        ("Books read", repo_root / "data" / "books" / "books_read.csv"),
-        ("Books to read", repo_root / "data" / "books" / "to_read.csv"),
-        ("Wine experiences", repo_root / "data" / "wine" / "wine_experiences.csv"),
+        Dataset("Games beaten", repo_root / "data" / "games" / "games_beaten.csv"),
+        Dataset("Games abandoned", repo_root / "data" / "games" / "games_abandoned.csv"),
+        Dataset("Movies watched", repo_root / "data" / "movies" / "movies_watched.csv"),
+        Dataset("Movies to watch", repo_root / "data" / "movies" / "movies_to_watch.csv"),
+        Dataset("Documentaries watched", repo_root / "data" / "documentaries" / "documentaries_watched.csv"),
+        Dataset("Series watched", repo_root / "data" / "tv-series" / "series_watched.csv"),
+        Dataset("Series to watch", repo_root / "data" / "tv-series" / "series_to_watch.csv"),
+        Dataset("Books read", repo_root / "data" / "books" / "books_read.csv"),
+        Dataset("Books to read", repo_root / "data" / "books" / "to_read.csv"),
+        Dataset("Wine experiences", repo_root / "data" / "wine" / "wine_experiences.csv"),
+        Dataset("Study topics", studies),
+        Dataset("Study topics in progress", studies, where=("status", "estudando")),
     ]
-    return [Dataset(label, path) for label, path in data]
+    return data
 
 
 def count_rows(dataset: Dataset) -> int:
@@ -42,10 +49,17 @@ def count_rows(dataset: Dataset) -> int:
     for encoding in ("utf-8", "utf-8-sig", "latin-1"):
         try:
             with dataset.path.open("r", newline="", encoding=encoding) as handle:
-                reader = csv.reader(handle)
-                # Skip header if present.
-                next(reader, None)
-                return sum(1 for row in reader if any(cell.strip() for cell in row))
+                if dataset.where is None:
+                    reader = csv.reader(handle)
+                    # Skip header if present.
+                    next(reader, None)
+                    return sum(1 for row in reader if any(cell.strip() for cell in row))
+
+                column, value = dataset.where
+                rows = csv.DictReader(handle)
+                if rows.fieldnames is None or column not in rows.fieldnames:
+                    raise KeyError(f"Column '{column}' not found in {dataset.path}")
+                return sum(1 for row in rows if (row.get(column) or "").strip() == value)
         except UnicodeDecodeError:
             continue
 

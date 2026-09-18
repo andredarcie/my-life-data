@@ -24,6 +24,10 @@
 - [Wine Experiences](data/wine/wine_experiences.csv)
 - [Grapes](data/wine/README.md)
 
+### 🎓 Studies
+- [Study Topics](data/studies/study_topics.csv) — temas estudados, em estudo, pausados ou na fila
+- [Vocabulário e convenções](data/studies/README.md)
+
 ## Activity Summary
 
 <!-- activity-summary-start -->
@@ -37,4 +41,6 @@
 - Books read: 60
 - Books to read: 8
 - Wine experiences: 3
+- Study topics: 122
+- Study topics in progress: 0
 <!-- activity-summary-end -->

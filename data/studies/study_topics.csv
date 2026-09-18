@@ -1,0 +1,123 @@
+topic,area,status,level,started_year,last_year,main_resource,notes
+Desenho e ilustração,Artes,estudado,basico,2003,2017,,"Jogo de cartas desenhado (2003), HQs do Super Máximo (2005), educação artística (2009), obra Conceptual Art (2017)"
+Terror e horror como gênero,Artes,estudado,intermediario,2006,2024,,"Minhocas Assassinas (2006), Get Out (2016), Insomnia e Brian's Mansion (2024); Junji Ito, Drácula e Cthulhu nos livros"
+Engine 001,Game Dev,estudado,basico,2008,2009,,"A primeira engine que usei"
+RPG Maker VX,Game Dev,estudado,basico,2008,2009,,"Criei Saga do Viagra e Senhor dos Chapéus"
+Lógica de programação,Computação,estudado,basico,2010,2010,Visualg,
+Curso técnico de informática,Computação,estudado,basico,2010,2011,ETEC,"Projeto final foi um quiz em Flash"
+Flash,Frontend,estudado,basico,2011,2011,,"Quiz em Flash como projeto final da ETEC"
+Informática básica,Computação,estudado,basico,2012,2012,Microlins,
+Ciência da Computação,Computação,estudado,avancado,2013,2016,Bacharelado,"Iniciei em 2013 e concluí a faculdade em 2016"
+Cálculo,Matemática,estudado,basico,2013,2016,,"Grade de Ciência da Computação e pós em Ciência de Dados"
+Estruturas de dados,Computação,estudado,intermediario,2013,2016,,"Não se estuda complexidade de algoritmos sem elas"
+Matemática discreta,Matemática,estudado,intermediario,2013,2016,,"Grade de Ciência da Computação, junto com estruturas de dados"
+Metodologia científica,Ciência,estudado,intermediario,2013,2016,Iniciação científica CNPq/PROBIC,"Três anos de pesquisa; projeto sobre crowdsourcing no transporte público"
+Redes de computadores,Computação,estudado,basico,2013,2016,,"Grade de Ciência da Computação; pressuposto por APIs REST e sistemas distribuídos"
+Álgebra linear,Matemática,estudado,basico,2013,2016,,"Pré-requisito duplo: Arquitetura Transformer e gráficos 3D"
+Física,Ciência,estudado,basico,2013,2017,The Universe in a Nutshell - Stephen Hawking,"Cosmos (2013 e 2015) e Particle Fever (2016)"
+História da computação,Computação,estudado,basico,2013,2024,,"Ancorado no início da graduação (2013); retomado pela biografia de Steve Jobs (2021) e pelo documentário Node.js: The Documentary (2024)"
+Cultura japonesa,Humanidades,estudado,intermediario,2013,2025,,"Quatro clássicos japoneses em 2013, cinco em 2015 e quatro em 2020; Uzumaki, Gyo e Mitologia Japonesa nos livros"
+Cinema,Artes,estudado,intermediario,2013,2026,,"Exploração sistemática a partir da lista do IMDb; 446 filmes registrados"
+Filosofia,Humanidades,estudado,basico,2013,2026,,"Aprendi a amar a filosofia em 2013; hoje me interessa unir as humanidades às ciências exatas"
+História da filosofia,Humanidades,estudado,basico,2013,2026,,"Mesmo intervalo de Filosofia: aprendi a amar a filosofia em 2013 e cheguei a Nietzsche em 2026"
+Dança,Artes,estudado,basico,2014,2014,,"Aulas em Poços de Caldas"
+Jiu-jitsu,Saúde,estudado,basico,2014,2014,,
+CSS,Frontend,estudado,intermediario,2014,2026,,"540 linhas escritas à mão no index.html deste repositório"
+Design de interfaces,Frontend,estudado,intermediario,2014,2026,,"My First Website (2014); sistema de tokens e três fontes pareadas no index.html; UGC Studio (2026)"
+Git,Engenharia de Software,estudado,avancado,2014,2026,,"Primeiro repositório público em 2014; dez anos publicando no GitHub"
+Markdown,Escrita,estudado,intermediario,2014,2026,,"READMEs, routine.md e artigos no DEV.to e TabNews"
+HTML5,Frontend,estudado,intermediario,2015,2015,,
+jQuery,Frontend,estudado,basico,2015,2015,,
+Xamarin,Mobile,estudado,intermediario,2015,2016,,"Apps publicados no Google Play para consultar dados do governo"
+ASP.NET MVC,Backend,estudado,avancado,2015,2018,,"Primeiro estágio e trabalhos freelance como desenvolvedor web"
+Agregação e curadoria de dados,Dados,estudado,avancado,2015,2026,,"Best Games of All Time (2015); Awesome GTFS (2016); OpenVideoGameData (2023); Metacritic Must-Play (2025); Best Dev Books (2026)"
+C#,Backend,estudado,avancado,2015,2026,,"Base da carreira desde o primeiro estágio; hoje também ensino e presto consultoria"
+Empreendedorismo e trabalho autônomo,Gestão,estudado,intermediario,2015,2026,,"Primeiro freelance em 2015; HyperP, consultoria em .NET, Superprof e Tiny RPG Studio"
+Entity Framework,Backend,estudado,avancado,2015,2026,,"Onze anos de ASP.NET MVC e Core"
+História dos videogames,Game Dev,estudado,intermediario,2015,2026,,"Best Games of All Time (2015), OpenVideoGameData (2023), Metacritic Must-Play (2025), games_metacritic (2026)"
+JavaScript,Frontend,estudado,intermediario,2015,2026,,
+LINQ,Backend,estudado,avancado,2015,2026,,"Inseparável de C# desde 2015"
+SQL,Dados,estudado,intermediario,2015,2026,,
+SQL Server,Dados,estudado,avancado,2015,2026,,"Banco padrão da stack .NET que sustenta a carreira"
+Bootstrap,Frontend,estudado,basico,2016,2016,,
+Complexidade de algoritmos,Computação,estudado,intermediario,2016,2016,,"Graduação em Ciência da Computação"
+GTFS,Dados,estudado,basico,2016,2016,,"Projeto Awesome GTFS — curadoria sobre a especificação de transporte público"
+Gulp,Frontend,estudado,basico,2016,2016,,
+Node.js,Backend,estudado,basico,2016,2016,,"API da iniciação científica do PROBIC"
+Ruby on Rails,Backend,estudado,basico,2016,2017,,
+TDD,Engenharia de Software,estudado,intermediario,2016,2017,Test-Driven Development - Mauricio Aniche,"Testes automatizados entraram na rotina em 2016"
+Unity,Game Dev,estudado,intermediario,2016,2017,,"Trabalhei como desenvolvedor de jogos com Unity na SOITIC Games"
+APIs REST,Backend,estudado,avancado,2016,2026,,"Hoje trabalho com APIs distribuídas em produtos financeiros"
+Desenvolvimento de jogos para navegador,Game Dev,estudado,avancado,2016,2026,,"2D Roguelike em WebGL (2016); Tiny RPG Studio (2025) com mais de 60 jogos da comunidade; nove jogos em 2026"
+Design narrativo,Game Dev,estudado,intermediario,2016,2026,,"Get Out e Life is Undefined (2016); Zero To One (2019); Only This e Null (2026)"
+Inglês,Idiomas,estudado,intermediario,2016,2026,,
+AngularJS,Frontend,estudado,basico,2017,2017,,
+ASP.NET Boilerplate,Backend,estudado,basico,2017,2017,,
+Vue.js,Frontend,estudado,basico,2017,2017,,
+História da arte,Artes,estudado,basico,2017,2022,,"Ano de museus, ópera e Casa da Cultura mais a obra Conceptual Art (2017); biografia de Leonardo da Vinci (2020); MASP (2022)"
+Música,Artes,estudado,basico,2017,2024,,"Pink Floyd (2017), muitos shows (2018), documentários Amy (2022), Chico e Racionais MCs (2024)"
+ASP.NET Core,Backend,estudado,avancado,2017,2026,,"Sucessor natural do MVC; stack principal no Grupo SOITIC e depois"
+Ensino e didática,Ensino,estudado,avancado,2017,2026,,"Palestras (2017 e 2020); coding dojos (2019); professor freelancer de .NET (2021); Superprof e Curso Dev do André (2026)"
+Existencialismo,Humanidades,estudado,basico,2017,2026,,"A Metamorfose de Kafka (2017), Zero To One descrito como jogo existencial (2019), Nietzsche (2026)"
+Injeção de dependência,Engenharia de Software,estudado,avancado,2017,2026,,"Núcleo do ASP.NET Core"
+Metodologias ágeis,Engenharia de Software,estudado,intermediario,2017,2026,,"Anos como desenvolvedor e coordenador de equipe"
+Programação assíncrona,Backend,estudado,intermediario,2017,2026,,"Async/await em C#; pressuposto por sistemas distribuídos"
+Bitsy,Game Dev,estudado,basico,2019,2019,,"Zero To One, feito na primeira game jam que participei"
+Yoga e meditação,Saúde,estudado,basico,2019,2019,,"Pratiquei com a Cris"
+Nutrição,Saúde,estudado,basico,2019,2020,,"Plano de reeducação alimentar"
+Antropologia,Humanidades,estudado,basico,2019,2025,,"Sapiens (2019), Wild Wild Country (2022), Secrets of the Neanderthals e Vozes da floresta por Ailton Krenak (2025)"
+Literatura,Humanidades,estudado,intermediario,2019,2025,,"14 livros em 2019 ao iniciar a coleção e 14 em 2025; fundei o Clube de Leitura nas Montanhas em 2022"
+Quadrinhos e narrativa gráfica,Artes,estudado,intermediario,2019,2025,,"13 das 14 leituras de 2019 e 12 das 14 de 2025 foram HQ; 28 dos 60 livros do arquivo"
+Autoconhecimento,Desenvolvimento pessoal,estudado,basico,2019,2026,,
+Canvas API,Frontend,estudado,intermediario,2019,2026,,"Base dos jogos 2D de navegador desde Kill the Chef"
+Escrita criativa,Escrita,estudado,basico,2019,2026,,"Poemas, como Janta"
+Game jams,Game Dev,estudado,intermediario,2019,2026,,"Primeira em 2019 (One Room); coorganizei a Tiny RPG Jam em 2026"
+Biografia de Leonardo da Vinci,Humanidades,estudado,basico,2020,2020,Leonardo da Vinci - Walter Isaacson,
+Python,Dados,estudado,basico,2020,2020,,"Projetos Python in One Page e My Data Science Notebooks"
+Renascimento,Artes,estudado,basico,2020,2020,,"Biografia de Leonardo da Vinci por Walter Isaacson"
+GDScript,Game Dev,estudado,basico,2020,2021,,"Um ano desenvolvendo Zero the Hero na Godot"
+Godot Engine,Game Dev,estudado,basico,2020,2021,,"Um ano desenvolvendo Zero the Hero"
+Ciência de Dados,Dados,estudado,intermediario,2020,2022,Pós-graduação PUC Minas,"Pós-graduação em Ciência de Dados Aplicada"
+Estatística,Dados,estudado,basico,2020,2022,,"Pós-graduação em Ciência de Dados Aplicada"
+Machine learning,IA,estudado,basico,2020,2022,,"Pós-graduação em Ciência de Dados Aplicada"
+Mitologia,Humanidades,estudado,basico,2020,2025,,"The Myths of Cthulhu (2020), Édipo e Mitologia Japonesa (2025); Hades II entre os jogos"
+Liderança e gestão de equipes,Gestão,estudado,intermediario,2020,2026,,"Coordenador de equipe em 2020; funcionário destaque por votação dos colegas em 2019"
+Biografia de Steve Jobs,Humanidades,estudado,basico,2021,2021,Steve Jobs - Walter Isaacson,
+Pandas,Dados,estudado,basico,2021,2025,,"Notebooks movie_analysis e games_analysis neste repositório"
+Autenticação e autorização,Backend,estudado,intermediario,2021,2026,,"KYC na Exato Digital e produtos financeiros na XP"
+Visualização de dados,Dados,estudado,intermediario,2021,2026,Chart.js,"Notebooks movie_analysis e games_analysis; dashboard index.html deste repositório"
+Realidade virtual,XR,estudado,basico,2022,2022,,"Meta Quest 2; canal no TikTok sobre VR viralizou"
+Clean Code,Engenharia de Software,estudado,intermediario,2022,2023,Clean Code - Robert C. Martin,"Organizei um clube do livro sobre o tema em 2022"
+Criação de conteúdo,Artes,estudado,basico,2022,2026,,"Canal de TikTok sobre realidade virtual; UGC Studio (2026)"
+Blazor,Backend,estudado,basico,2023,2023,,"Comecei a estudar e a investir em Blazor e .NET; publiquei Blazor United: o futuro do .NET no TabNews"
+AWS,Infraestrutura,estudado,intermediario,2024,2024,,"SNS, SQS e CI/CD"
+Design Patterns,Engenharia de Software,estudado,intermediario,2024,2024,Design Patterns (GoF) e Dive Into Design Patterns,"Clube do livro em 2024"
+Docker,Infraestrutura,estudado,intermediario,2024,2024,,"Inclui Docker Compose"
+CI/CD,Infraestrutura,estudado,intermediario,2024,2026,,
+Escrita técnica,Escrita,estudado,basico,2024,2026,,"Artigos no DEV.to"
+História afro-brasileira,História,estudado,basico,2024,2026,,"Documentário dos Racionais MCs (2024), Santo Forte (2025), projetos Quilombo do Careca e Salvador Histórico (2026)"
+Linux e terminal,Infraestrutura,estudado,intermediario,2024,2026,,"Pressuposto por Docker, AWS e CI/CD"
+LLMs e prompt engineering,IA,estudado,intermediario,2024,2026,,"ChatGPT no trabalho em 2024; Copilot e LLMs como ferramenta central desde 2025"
+Vinho,Gastronomia,estudado,basico,2024,2026,data/wine/README.md,"Notas de uvas e regiões mantidas no próprio repositório"
+Refatoração e boas práticas,Engenharia de Software,estudado,intermediario,2025,2025,The Pragmatic Programmer - Hunt & Thomas,
+Apache Kafka,Backend,estudado,intermediario,2025,2026,,
+Arquitetura de software,Engenharia de Software,estudado,avancado,2025,2026,,"My Code Codex (2025); ArchPull e .NET AI Agent Benchmark com DDD (2026)"
+GitHub Actions,Infraestrutura,estudado,basico,2025,2026,,"Workflows de resumo e de análise neste repositório"
+Microsserviços,Backend,estudado,avancado,2025,2026,,"Aprofundamento na NTT DATA / XP Investimentos"
+Sistemas distribuídos,Backend,estudado,avancado,2025,2026,,"Microsserviços e mensageria no trabalho; tema do Curso Dev do André"
+Algoritmos genéticos,IA,estudado,basico,2026,2026,,
+Arquitetura Transformer,IA,estudado,basico,2026,2026,,
+Código genético,Ciência,estudado,basico,2026,2026,,"Mesmo bloco de Teoria da evolução e Algoritmos genéticos; projetos Evo Sim e Tiny Creatures"
+Domain-Driven Design,Engenharia de Software,estudado,intermediario,2026,2026,,"Nomeado no projeto .NET AI Agent Benchmark"
+DuckDB,Dados,estudado,basico,2026,2026,,"Camada analítica deste repositório"
+Filosofia de Friedrich Nietzsche,Humanidades,estudado,basico,2026,2026,,
+Game design,Game Dev,estudado,basico,2026,2026,Game Maker's Toolkit (GMTK) - YouTube,
+Gráficos 3D,Game Dev,estudado,basico,2026,2026,,"Tiny Theft Auto, Tiny Voxel e House Walkthrough (2026)"
+História do Brasil Colonial,História,estudado,basico,2026,2026,,"Projetos Quilombo do Careca e Salvador Histórico (2026)"
+Mecanismo de atenção,IA,estudado,basico,2026,2026,,
+Orientação a objetos e SOLID,Engenharia de Software,estudado,avancado,2026,2026,,"Curso Dev do André — curso próprio em slides"
+Redes neurais,IA,estudado,basico,2026,2026,,"Projeto AI Platformer Trainer — NEAT evoluindo uma rede neural"
+Simulação e sistemas emergentes,IA,estudado,basico,2026,2026,,"Evo Sim, Tiny Creatures e AI Platformer Trainer em 2026"
+Teoria da evolução,Ciência,estudado,basico,2026,2026,,
+Three.js,Game Dev,estudado,basico,2026,2026,,"3D de mundo aberto no navegador não sai de Canvas 2D"
+Tool use e agentes com LLM,IA,estudado,basico,2026,2026,,"Camada de perguntas em SQL deste repositório (perguntar.py)"
