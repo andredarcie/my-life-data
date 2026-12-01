@@ -140,7 +140,8 @@
       transition: color .2s, background .2s;
     }
     .nav-links a:hover { color: var(--text); background: rgba(255,255,255,.05); }
-    @media (max-width: 600px) { .nav-links { display: none; } }
+    .nav-links .data-nav a { color: var(--text); }
+    @media (max-width: 600px) { .nav-links li:not(.data-nav) { display: none; } }
 
     /* ─── LAYOUT ─────────────────────────────────────────────── */
     main { position: relative; z-index: 1; }
@@ -497,6 +498,68 @@
     }
     @media (max-width: 560px) { .tr-author, .tr-genre { display: none; } }
 
+    /* ─── DADOS ──────────────────────────────────────────────── */
+    #dados { scroll-margin-top: var(--nav); }
+    .data-panel { overflow: hidden; }
+    .data-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) auto auto;
+      gap: 12px;
+      align-items: end;
+    }
+    .data-field { display: grid; gap: 5px; min-width: 0; font-size: 13px; }
+    .data-field select, .data-field input, .data-action {
+      min-height: 42px;
+      border: 1px solid var(--border-hover);
+      border-radius: 6px;
+      background: var(--bg-elevated);
+      color: var(--text);
+      font: inherit;
+      padding: 8px 11px;
+    }
+    .data-field select, .data-field input { width: 100%; font-size: 16px; }
+    .data-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .data-action:hover:not(:disabled) { border-color: var(--movies); }
+    .data-action:disabled { opacity: .5; cursor: default; }
+    .data-panel :focus-visible { outline: 2px solid var(--movies); outline-offset: 2px; }
+    .data-status { margin: 16px 0 8px; font-size: 14px; color: #9eacc3; }
+    .data-scroll {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      scroll-margin-top: calc(var(--nav) + 8px);
+    }
+    .data-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+    .data-table th, .data-table td { padding: 11px 14px; vertical-align: top; }
+    .data-table th {
+      background: var(--bg-elevated);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .data-table td { border-top: 1px solid var(--border); overflow-wrap: anywhere; }
+    .data-table td:first-child { min-width: 5rem; font-weight: 600; }
+    .data-table td.data-long { min-width: min(24rem, 67vw); white-space: pre-wrap; }
+    .data-table td.data-source { min-width: min(18rem, 55vw); }
+    .data-table a { color: var(--movies); }
+    .data-table tbody tr:nth-child(even) { background: rgba(255,255,255,.025); }
+    .data-document { padding: 16px; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .data-pages { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 12px; }
+    .data-pages span { font-size: 13px; color: #9eacc3; }
+    .data-panel [hidden] { display: none; }
+    @media (max-width: 780px) {
+      .data-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 480px) {
+      .data-controls .data-dataset, .data-controls .data-query { grid-column: 1 / -1; }
+    }
+
     /* ─── REVEAL ─────────────────────────────────────────────── */
     .rev {
       opacity: 0;
@@ -543,6 +606,7 @@
     <li><a href="#jogos">Jogos</a></li>
     <li><a href="#filmes">Cinema</a></li>
     <li><a href="#cultura">Cultura</a></li>
+    <li class="data-nav"><a href="#dados">Dados</a></li>
   </ul>
 </nav>
 
@@ -723,6 +787,69 @@
   </div>
 </section>
 
+<section id="dados" aria-labelledby="data-title">
+  <div class="wrap">
+    <div class="s-head">
+      <h2 class="s-title" id="data-title">Dados <em>completos</em></h2>
+    </div>
+    <div class="ch-wrap data-panel">
+      <div class="data-controls">
+        <label class="data-field data-dataset">Conjunto de dados
+          <select id="data-dataset">
+            <optgroup label="Jogos">
+              <option value="data/games/games_beaten.csv">Jogos zerados</option>
+              <option value="data/games/games_abandoned.csv">Jogos abandonados</option>
+              <option value="data/games/games_to_play.csv">Jogos na fila</option>
+              <option value="data/games/devices.csv">Aparelhos</option>
+              <option value="data/games/sexta-gamer.md" data-format="text">Ranking Sexta Gamer</option>
+            </optgroup>
+            <optgroup label="Cinema e TV">
+              <option value="data/movies/movies_watched.csv">Filmes assistidos</option>
+              <option value="data/movies/movies_to_watch.csv">Filmes para assistir</option>
+              <option value="data/movies/movies_watched_letterboxd.csv">Exportação para Letterboxd</option>
+              <option value="data/documentaries/documentaries_watched.csv">Documentários assistidos</option>
+              <option value="data/tv-series/series_watched.csv">Séries assistidas</option>
+            </optgroup>
+            <optgroup label="Livros">
+              <option value="data/books/books_read.csv">Livros lidos</option>
+              <option value="data/books/to_read.csv">Livros para ler</option>
+            </optgroup>
+            <optgroup label="Registros pessoais">
+              <option value="microbiografia.csv">Microbiografia</option>
+              <option value="routine.md" data-format="text">Rotina</option>
+            </optgroup>
+          </select>
+        </label>
+        <label class="data-field data-query" id="data-query-field">Buscar nos registros
+          <input id="data-query" type="search">
+        </label>
+        <label class="data-field" id="data-page-size-field">Registros por página
+          <select id="data-page-size">
+            <option value="25">25</option>
+            <option value="50">50</option>
+            <option value="100">100</option>
+            <option value="all">Todos</option>
+          </select>
+        </label>
+        <a class="data-action" id="data-download" href="data/games/games_beaten.csv" download>Baixar CSV</a>
+      </div>
+      <p class="data-status" id="data-status" role="status">Carregando registros…</p>
+      <div class="data-scroll" id="data-scroll" role="region" aria-label="Tabela de registros" tabindex="0" hidden>
+        <table class="data-table" id="data-table" aria-label="Registros">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <pre class="data-document" id="data-document" hidden></pre>
+      <div class="data-pages" id="data-pages" hidden>
+        <button class="data-action" id="data-prev" type="button">Anterior</button>
+        <span id="data-page-number"></span>
+        <button class="data-action" id="data-next" type="button">Próxima</button>
+      </div>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer>
@@ -754,9 +881,27 @@ Chart.defaults.font.family   = "'DM Sans', system-ui, sans-serif";
 Chart.defaults.font.size     = 13;
 
 /* ── UTILS ──────────────────────────────────────────────────────── */
-const csv = path =>
-  fetch(path).then(r => r.text())
-             .then(t => Papa.parse(t, { header:true, skipEmptyLines:true }).data);
+async function readTextFile(path) {
+  const response = await fetch(path);
+  if (!response.ok) throw new Error(`Não foi possível carregar ${path} (${response.status})`);
+  return response.text();
+}
+
+const csvRequests = new Map();
+function readCsv(path) {
+  if (!csvRequests.has(path)) {
+    const request = readTextFile(path)
+      .then(text => Papa.parse(text, { header:true, skipEmptyLines:true }))
+      .catch(error => {
+        csvRequests.delete(path);
+        throw error;
+      });
+    csvRequests.set(path, request);
+  }
+  return csvRequests.get(path);
+}
+
+const csv = async path => (await readCsv(path)).data;
 
 const byKey = (arr, key) => {
   const m = {};
@@ -1029,5 +1174,6 @@ main().catch(err => {
   console.error(err);
 });
 </script>
+<script src="data-browser.js" defer></script>
 </body>
 </html>
