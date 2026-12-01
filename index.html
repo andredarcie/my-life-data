@@ -27,7 +27,6 @@
       --books:  #f59e0b;
       --series: #f472b6;
       --docs:   #2dd4bf;
-      --wine:   #fb7185;
 
       --font-d: 'Playfair Display', Georgia, serif;
       --font-b: 'DM Sans', system-ui, sans-serif;
@@ -226,9 +225,9 @@
 
     .h-stats {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       width: 100%;
-      max-width: 720px;
+      max-width: 800px;
       border: 1px solid var(--border);
       border-radius: var(--r-lg);
       overflow: hidden;
@@ -272,7 +271,10 @@
       color: var(--text-muted);
     }
 
-    @media (max-width: 460px) { .h-stats { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 740px) {
+      .h-stats { grid-template-columns: repeat(2, 1fr); }
+      .h-stat:last-child { grid-column: 1 / -1; }
+    }
 
     @keyframes fade-up {
       from { opacity: 0; transform: translateY(28px); }
@@ -458,60 +460,6 @@
       .peak-card { flex-direction: column; gap: 12px; text-align: center; }
     }
 
-    /* ─── WINE ───────────────────────────────────────────────── */
-    .wine-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-      gap: 18px;
-    }
-
-    .wine-card {
-      background: var(--bg-card);
-      border: 1px solid rgba(251,113,133,.14);
-      border-radius: var(--r-lg);
-      padding: 28px 28px 22px;
-      transition: border-color .25s, transform .25s, box-shadow .25s;
-    }
-    .wine-card:hover {
-      border-color: rgba(251,113,133,.38);
-      box-shadow: 0 0 48px rgba(251,113,133,.07);
-      transform: translateY(-3px);
-    }
-
-    .wine-brand {
-      font-family: var(--font-d);
-      font-style: italic;
-      font-size: 1.55rem;
-      color: var(--wine);
-      margin-bottom: 3px;
-      line-height: 1.15;
-    }
-    .wine-producer { font-size: 13px; color: var(--text-muted); margin-bottom: 22px; }
-
-    .wine-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      padding: 9px 0;
-      border-bottom: 1px solid var(--border);
-      gap: 12px;
-    }
-    .wine-row:last-child { border-bottom: none; }
-    .wine-key {
-      font-family: var(--font-m);
-      font-size: 11px;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      flex-shrink: 0;
-    }
-    .wine-val {
-      font-size: 14.5px;
-      font-weight: 500;
-      text-align: right;
-      color: var(--text);
-    }
-
     /* ─── TO-READ ─────────────────────────────────────────────── */
     .to-read { display: grid; gap: 7px; }
 
@@ -595,7 +543,6 @@
     <li><a href="#jogos">Jogos</a></li>
     <li><a href="#filmes">Cinema</a></li>
     <li><a href="#cultura">Cultura</a></li>
-    <li><a href="#vinho">Vinho</a></li>
   </ul>
 </nav>
 
@@ -609,7 +556,7 @@
     <em class="h-sub-word">Pessoal</em>
   </h1>
   <p class="h-desc">
-    Um registro de tudo que foi jogado, assistido, lido e saboreado.
+    Um registro de tudo que foi jogado, assistido e lido.
   </p>
 
   <div class="h-stats stag" id="heroStats">
@@ -637,11 +584,6 @@
       <div class="h-dot" style="background:var(--docs)"></div>
       <div class="h-num" data-counter="docs">0</div>
       <div class="h-lbl">Documentários</div>
-    </div>
-    <div class="h-stat">
-      <div class="h-dot" style="background:var(--wine)"></div>
-      <div class="h-num" data-counter="wine">0</div>
-      <div class="h-lbl">Degustações</div>
     </div>
   </div>
 </section>
@@ -781,21 +723,6 @@
   </div>
 </section>
 
-<!-- ═══ VINHO ═════════════════════════════════════════════════════ -->
-<section id="vinho">
-  <div class="wrap">
-    <div class="s-head rev">
-      <span class="s-num">04</span>
-      <div>
-        <h2 class="s-title">Vi<em>nho</em></h2>
-        <span class="s-rule" style="background:var(--wine)"></span>
-      </div>
-    </div>
-
-    <div class="wine-grid stag" id="wine-grid"></div>
-  </div>
-</section>
-
 </main>
 
 <footer>
@@ -812,13 +739,12 @@ const SRC = {
   series:    'data/tv-series/series_watched.csv',
   booksRead: 'data/books/books_read.csv',
   booksQ:    'data/books/to_read.csv',
-  wine:      'data/wine/wine_experiences.csv',
 };
 
 const COL = {
   games:  '#a855f7', movies: '#22d3ee', books: '#f59e0b',
-  series: '#f472b6', docs:   '#2dd4bf', wine:  '#fb7185',
-  extra:  ['#818cf8','#34d399','#fcd34d','#f87171','#a78bfa','#38bdf8'],
+  series: '#f472b6', docs:   '#2dd4bf',
+  extra:  ['#fb7185','#818cf8','#34d399','#fcd34d','#f87171','#a78bfa','#38bdf8'],
 };
 
 /* ── CHART DEFAULTS ────────────────────────────────────────────── */
@@ -951,7 +877,7 @@ document.querySelectorAll('.rev, .stag').forEach(el => obs.observe(el));
 
 /* ── MAIN ───────────────────────────────────────────────────────── */
 async function main() {
-  const [beaten, abandoned, movies, docs, series, booksRead, booksQ, wine] =
+  const [beaten, abandoned, movies, docs, series, booksRead, booksQ] =
     await Promise.all(Object.values(SRC).map(csv));
 
   /* Loading off */
@@ -960,7 +886,7 @@ async function main() {
   /* ── Hero counters ── */
   const totals = {
     beaten: beaten.length, movies: movies.length, books: booksRead.length,
-    series: series.length, docs: docs.length, wine: wine.length,
+    series: series.length, docs: docs.length,
   };
   document.querySelectorAll('[data-counter]').forEach(el => {
     counter(el, totals[el.dataset.counter] || 0);
@@ -1076,7 +1002,7 @@ async function main() {
   /* ─────────────── SERIES ─────────────────────────────────────── */
   const platMap2 = byKey(series, 'distributor');
   const platE2   = desc(platMap2);
-  const dColors  = [COL.series, COL.movies, COL.games, COL.docs, COL.books, COL.wine, ...COL.extra];
+  const dColors  = [COL.series, COL.movies, COL.games, COL.docs, COL.books, ...COL.extra];
   donut('ch-series-plat',
         platE2.map(([k])=>k),
         platE2.map(([,v])=>v),
@@ -1088,23 +1014,6 @@ async function main() {
   bar('ch-docs-score',
       scoreE.map(([k])=>`${k} ★`),
       [{ lbl:'Docs', data: scoreE.map(([,v])=>v), color: COL.docs }]);
-
-  /* ─────────────── WINE ───────────────────────────────────────── */
-  const wg = document.getElementById('wine-grid');
-  wine.filter(w => w.brand).forEach(w => {
-    const rows = [
-      w.grape_variety ? `<div class="wine-row"><span class="wine-key">Uva</span><span class="wine-val">${w.grape_variety}</span></div>` : '',
-      w.region        ? `<div class="wine-row"><span class="wine-key">Região</span><span class="wine-val">${w.region}</span></div>` : '',
-      w.wine_type     ? `<div class="wine-row"><span class="wine-key">Tipo</span><span class="wine-val">${w.wine_type}</span></div>` : '',
-      w.tasting_date  ? `<div class="wine-row"><span class="wine-key">Data</span><span class="wine-val">${w.tasting_date}</span></div>` : '',
-    ].join('');
-    wg.insertAdjacentHTML('beforeend', `
-      <div class="wine-card">
-        <div class="wine-brand">${w.brand}</div>
-        <div class="wine-producer">${w.producer||'Produtor não informado'}</div>
-        ${rows}
-      </div>`);
-  });
 }
 
 main().catch(err => {

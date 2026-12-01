@@ -19,20 +19,15 @@
 - [Abandoned](data/games/games_abandoned.csv)
 - [Devices](data/games/devices.csv)
 
-### 🍷 Wine
-- [Wine Experiences](data/wine/wine_experiences.csv)
-- [Grapes](data/wine/README.md)
-
 ## Activity Summary
 
 <!-- activity-summary-start -->
 - Games beaten: 204
-- Games abandoned: 453
+- Games abandoned: 459
 - Movies watched: 446
 - Movies to watch: 1
 - Documentaries watched: 24
 - Series watched: 60
 - Books read: 60
 - Books to read: 8
-- Wine experiences: 3
 <!-- activity-summary-end -->

@@ -28,7 +28,6 @@ def load_datasets(repo_root: Path) -> list[Dataset]:
         ("Series watched", repo_root / "data" / "tv-series" / "series_watched.csv"),
         ("Books read", repo_root / "data" / "books" / "books_read.csv"),
         ("Books to read", repo_root / "data" / "books" / "to_read.csv"),
-        ("Wine experiences", repo_root / "data" / "wine" / "wine_experiences.csv"),
     ]
     return [Dataset(label, path) for label, path in data]
 
