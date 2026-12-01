@@ -27,7 +27,7 @@
 - Movies watched: 446
 - Movies to watch: 1
 - Documentaries watched: 24
-- Series watched: 60
+- Series watched: 68
 - Books read: 60
 - Books to read: 8
 <!-- activity-summary-end -->
