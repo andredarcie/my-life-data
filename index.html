@@ -399,6 +399,34 @@
     .hof-name  { font-size: 14.5px; font-weight: 600; line-height: 1.35; margin-bottom: 6px; color: var(--text); }
     .hof-meta  { font-family: var(--font-m); font-size: 11px; color: var(--text-muted); letter-spacing: .04em; }
 
+    .review-button {
+      margin-top: 12px;
+      padding: 6px 10px;
+      border: 1px solid var(--border-hover);
+      border-radius: 6px;
+      background: var(--bg-elevated);
+      color: var(--text);
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .review-button:hover, .review-button:focus-visible { border-color: var(--games); }
+
+    .review-dialog {
+      width: min(40rem, calc(100% - 2rem));
+      max-height: calc(100% - 2rem);
+      margin: auto;
+      padding: clamp(18px, 5vw, 32px);
+      border: 1px solid var(--border-hover);
+      border-radius: var(--r-lg);
+      background: var(--bg-card);
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+    .review-dialog::backdrop { background: rgba(7,9,15,.8); }
+    .review-dialog h3 { font-family: var(--font-d); font-size: 1.5rem; line-height: 1.3; }
+    .review-dialog p { margin-top: 12px; white-space: pre-wrap; }
+
     /* ─── MOVIES ─────────────────────────────────────────────── */
     .peak-card {
       background: linear-gradient(135deg, rgba(34,211,238,.07) 0%, rgba(34,211,238,.02) 100%);
@@ -667,6 +695,20 @@
       <div class="ch-wrap">
         <div class="ch-label">★ Hall da Fama — jogos nota 5</div>
         <div class="hof-grid" id="hof-grid" style="margin-top:6px"></div>
+        <template id="hof-card-template">
+          <div class="hof-card">
+            <div class="hof-stars" aria-label="5 de 5">★ ★ ★ ★ ★</div>
+            <div class="hof-name"></div>
+            <div class="hof-meta"></div>
+          </div>
+        </template>
+        <dialog class="review-dialog" id="game-review" aria-labelledby="game-review-title">
+          <h3 id="game-review-title"></h3>
+          <p id="game-review-text"></p>
+          <form method="dialog">
+            <button class="review-button" type="submit" autofocus>Fechar</button>
+          </form>
+        </dialog>
       </div>
     </div>
   </div>
@@ -956,14 +998,32 @@ async function main() {
 
   /* Hall of Fame grid */
   const hofGrid = document.getElementById('hof-grid');
+  const hofCardTemplate = document.getElementById('hof-card-template');
+  const gameReview = document.getElementById('game-review');
+  const gameReviewTitle = document.getElementById('game-review-title');
+  const gameReviewText = document.getElementById('game-review-text');
   [...hof].sort((a,b) => (a.year_played||'').localeCompare(b.year_played||''))
     .forEach(g => {
-      hofGrid.insertAdjacentHTML('beforeend', `
-        <div class="hof-card">
-          <div class="hof-stars">★ ★ ★ ★ ★</div>
-          <div class="hof-name">${g.title||'—'}</div>
-          <div class="hof-meta">${g.platform||'?'} &middot; ${g.year_played||'?'}</div>
-        </div>`);
+      const card = hofCardTemplate.content.firstElementChild.cloneNode(true);
+      const title = g.title || '—';
+      card.querySelector('.hof-name').textContent = title;
+      card.querySelector('.hof-meta').textContent = `${g.platform || '?'} · ${g.year_played || '?'}`;
+
+      const review = g.review?.trim();
+      if (review) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'review-button';
+        button.textContent = 'Ler review';
+        button.setAttribute('aria-label', `Ler review de ${title}`);
+        button.addEventListener('click', () => {
+          gameReviewTitle.textContent = title;
+          gameReviewText.textContent = review;
+          gameReview.showModal();
+        });
+        card.append(button);
+      }
+      hofGrid.append(card);
     });
 
   /* ─────────────── MOVIES ─────────────────────────────────────── */
